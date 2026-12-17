@@ -24,20 +24,3 @@ Let $C_t$ denote the closing price and $V_t$ denote the trading volume at tradin
 
 ---
 
-### 2. Random Forest Classifier
-1. **Gini Impurity:**
-   $$G(m) = 1 - \sum_{k \in \{0, 1\}} p_{m,k}^2 = 1 - \left( p_{m,0}^2 + p_{m,1}^2 \right)$$
-
-2. **Gini Gain (Split Criterion):**
-   $$\Delta G = G(m) - \left( \frac{N_L}{N_m} G(L) + \frac{N_R}{N_m} G(R) \right)$$
-
-3. **Ensemble Majority Voting ($B = 200$ trees):**
-   $$\hat{y}_t = \text{mode}\left\{ T_1(\mathbf{x}_t), T_2(\mathbf{x}_t), \dots, T_B(\mathbf{x}_t) \right\}$$
-
-4. **Feature Importance (Mean Decrease in Impurity):**
-   $$I(j) = \frac{\sum_{b=1}^{B} \sum_{m \in T_b,\, \text{split}=j} \frac{N_m}{N_{\text{total}}} \Delta G_m}{\sum_{k=1}^{p} \sum_{b=1}^{B} \sum_{m \in T_b,\, \text{split}=k} \frac{N_m}{N_{\text{total}}} \Delta G_m}$$
-
----
-
-### 3. Evaluation Metrics
-$$\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}, \qquad \text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}, \qquad \text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}, \qquad \text{F1} = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$$
